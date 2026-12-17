@@ -17,8 +17,10 @@ RATES = read(FILE)
 
 def convert(amount: float, source: str, target: str) -> float:
     """What `amount` of the currency `source` is worth in the currency `target`."""
+    if source == target:
+        return round(amount, 2)
     if source == HOME:
         return round(amount * RATES[target], 2)
     if target == HOME:
         return round(amount / RATES[source], 2)
-    return round(amount * RATES[source] / RATES[target], 2)
+    return round(amount / RATES[source] * RATES[target], 2)
