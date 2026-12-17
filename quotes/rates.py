@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 HOME = "EUR"
-FILE = Path(__file__).resolve().parents[3] / "data" / "rates.csv"
+FILE = Path(__file__).resolve().parents[1] / "data" / "rates.csv"
 
 def read(path: Path) -> dict[str, float]:
     """How much of each currency one euro buys."""
